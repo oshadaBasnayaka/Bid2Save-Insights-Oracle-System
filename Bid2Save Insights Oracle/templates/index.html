@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bid2Save AI | Oracle Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">Bid2Save <span class="logo-light">AI</span></div>
+        <p class="subtitle">Next-Gen Procurement Analytics & Savings Oracle</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-sliders icon-accent"></i> Tender Parameters</h3>
+            <form action="/predict" method="post" class="input-form">
+                <div class="input-field">
+                    <label>Estimated Price (EUR)</label>
+                    <input type="number" name="Price" placeholder="e.g. 50000" step="any" required>
+                </div>
+                <div class="input-field">
+                    <label>Number of Lots</label>
+                    <input type="number" name="Lots" placeholder="e.g. 5" step="any" required>
+                </div>
+                <div class="input-field">
+                    <label>Guarantee Required (0/1)</label>
+                    <input type="number" name="Guarantee" min="0" max="1" placeholder="0 or 1" required>
+                </div>
+                <div class="input-field">
+                    <label>Has Variants (0/1)</label>
+                    <input type="number" name="Variants" min="0" max="1" placeholder="0 or 1" required>
+                </div>
+                <div class="input-field">
+                    <label>Joint Procurement (0/1)</label>
+                    <input type="number" name="Joint" min="0" max="1" placeholder="0 or 1" required>
+                </div>
+                <div class="input-field">
+                    <label>Framework Agreement (0/1)</label>
+                    <input type="number" name="Framework" min="0" max="1" placeholder="0 or 1" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> ANALYZE SAVINGS POTENTIAL
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-robot icon-accent"></i> AI Assistant</h3>
+            <div class="alert-box insight">
+                <span class="label">Insight</span>
+                <p>{{ ai_assistant_insight if ai_assistant_insight else 'System online.' }}</p>
+            </div>
+            {% if prediction_text %}
+            <div class="prediction-container">
+                <h2 class="result-text">{{ prediction_text }}</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ confidence_val }}%;"></div>
+                </div>
+                <p class="confidence-label">{{ confidence_text }}</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</body>
+</html>
